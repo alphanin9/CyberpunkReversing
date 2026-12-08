@@ -15,10 +15,10 @@ I regret nothing
 checked_mods = [
     ("RED4ext", "https://raw.githubusercontent.com/wopss/RED4ext/refs/heads/master/src/dll/Detail/AddressHashes.hpp"),
     ("RED4ext.SDK", "https://raw.githubusercontent.com/wopss/RED4ext.SDK/refs/heads/master/include/RED4ext/Detail/AddressHashes.hpp"),
-    ("ArchiveXL", "https://raw.githubusercontent.com/psiberx/cp2077-archive-xl/refs/heads/main/src/Red/Addresses/Library.hpp"),
-    ("Codeware", "https://raw.githubusercontent.com/psiberx/cp2077-codeware/refs/heads/main/src/Red/Addresses/Library.hpp"),
-    ("TweakXL", "https://raw.githubusercontent.com/psiberx/cp2077-tweak-xl/refs/heads/master/src/Red/Addresses/Library.hpp"),
-    ("RedHotTools", "https://raw.githubusercontent.com/psiberx/cp2077-red-hot-tools/refs/heads/master/src/Red/Addresses/Library.hpp"),
+    ("ArchiveXL", "https://raw.githubusercontent.com/psiberx/cp2077-archive-xl/refs/heads/main/src/Red/Shared/AddressLib.hpp"),
+    ("Codeware", "https://raw.githubusercontent.com/psiberx/cp2077-codeware/refs/heads/main/src/Red/Shared/AddressLib.hpp"),
+    ("TweakXL", "https://raw.githubusercontent.com/psiberx/cp2077-tweak-xl/refs/heads/master/src/Red/Shared/AddressLib.hpp"),
+    ("RedHotTools", "https://raw.githubusercontent.com/psiberx/cp2077-red-hot-tools/refs/heads/master/src/Red/Shared/AddressLib.hpp"),
     ("CET", "https://raw.githubusercontent.com/maximegmd/CyberEngineTweaks/refs/heads/master/src/reverse/Addresses.h"),
     ("Sharedpunk", "https://raw.githubusercontent.com/alphanin9/SharedPunk/refs/heads/main/src/include/Impl/Detail/Hashes.hpp")
 ]
@@ -67,6 +67,7 @@ stolen_hashes = 0
 
 for mod_name, mod_address_hashes in checked_mods:
     hashes = requests.get(url=mod_address_hashes)
+    hashes.raise_for_status()
     matches = re.findall(hash_pattern, hashes.text)
     
     for hash_name, hash_shorthand in matches:
