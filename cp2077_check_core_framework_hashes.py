@@ -32,7 +32,7 @@ try:
     current_path = os.path.split(idc.get_idb_path())
     address_path = os.path.join(current_path[0], "cyberpunk2077_addresses.json")
     if not os.path.exists(address_path):
-        raise "Failed to find address list! Are you sure you're reversing CP2077?"
+        raise FileNotFoundError("Failed to find address list! Are you sure you're reversing CP2077?")
 except ImportError:
     print("Falling back to user input!")
     while not address_path:
